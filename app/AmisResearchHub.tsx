@@ -19,10 +19,18 @@ const questions = [
 ];
 
 const updates = [
+  { date: "2026.12.03", title: "研究問題與推進次序重新檢視", detail: "以現有四個方向統整先導研究問題，對照在地語言變異、臨床評估及國際早期語言標記文獻，列出待驗證缺口。" },
   { date: "2026.10.24", title: "Q&A 圖片證據與研究缺口串接", detail: "逐張核對 Q1–Q5 共八張課程圖片，新增阿美族研究缺口、建議資料欄位與來源追蹤。" },
   { date: "2026.10.24", title: "影片—術語同步架構", detail: "新增相關影片資料夾，並將 FTD、aphasia、PPA、bvFTD 等詞彙同步至補充說明。" },
   { date: "2026.10.24", title: "術語學習 UX", detail: "補充說明新增搜尋、分類篩選、下拉定義與影片來源追蹤。" },
   { date: "2026.10.01", title: "ASHA 十區深入分析", detail: "完成 Dementia Practice Portal 十個區塊的臨床判讀與阿美族研究轉譯。" },
+];
+
+const studyQuestions = [
+  { title: "文化與語言適切性", stage: "先導研究 · 對應 03", text: "與部落協作者共同設計的圖片描述與個人經驗敘事任務，其題材熟悉度、指令理解與完成率如何？" },
+  { title: "評分一致性與重測穩定性", stage: "先導研究 · 對應 01、03", text: "資訊單位、敘事連貫性與停頓時長的評分者一致性如何？相近條件下，同一位長者的短期重測波動有多大？" },
+  { title: "語言生命史與敘事表現", stage: "探索性分析 · 對應 01、02", text: "考量年齡、教育、聽力與方言後，阿美語使用頻率、使用場域與多語生命史如何與敘事表現相關？" },
+  { title: "認知分組與縱向變化", stage: "後續研究 · 對應 01、02", text: "經獨立專業評估的認知未受損組與 MCI 組，敘事表現有何差異？同一人的追蹤變化是否超出先導研究估計的重測波動？" },
 ];
 
 const qaGaps = [
@@ -54,7 +62,36 @@ export default function AmisResearchHub({ onNavigate }: Props) {
       </aside>
     </div>
 
+    <section className="amis-folder-section" aria-labelledby="amis-study-questions">
+      <header>
+        <div><small>115.12.03 研究架構檢視</small><h3 id="amis-study-questions">主研究問題與可執行子問題</h3></div>
+        <p>01–04 是整體方向。先由 03 建置語料及評估，再銜接 01、02 的語言變化與認知研究。04 延伸到社區應用。</p>
+      </header>
+      <div className="research-question">
+        <small>主研究問題</small>
+        <p>如何建置與初步驗證文化適切的阿美語敘事任務，以可靠地描述高齡阿美語使用者的敘事表現及其個人內變化？</p>
+      </div>
+      <div className="amis-folder-grid">
+        {studyQuestions.map(({ title, stage, text }) => (
+          <article key={title}>
+            <div className="amis-folder-tab"><small>{stage}</small></div>
+            <h4>{title}</h4><p>{text}</p>
+          </article>
+        ))}
+      </div>
+    </section>
+
     <AmisPicos />
+
+    <section className="amis-gap-board" aria-labelledby="amis-study-evidence">
+      <header><div><small>文獻脈絡與驗證次序</small><h3 id="amis-study-evidence">研究方向、可行性與缺口</h3></div></header>
+      <div>
+        <article><section><h4>在地語言背景</h4><p>從靜浦研究與語言活力研究取得世代、場域和使用頻率的線索。先在有穩定協作條件的場域試做敘事任務，再估計個人與任務間的變異。</p><a href="https://rc027.ndhu.edu.tw/p/406-1064-246857%2Cr6592.php?Lang=zh-tw">靜浦研究摘要 ↗</a></section></article>
+        <article><section><h4>測量與臨床證據</h4><p>借鏡阿美語失語症工具的試測流程及 2026 年回顧的敘事指標。先保留資訊單位總數、敘事時長及每分鐘比率，確認評分一致性與重測穩定性，再銜接獨立臨床分組與縱向追蹤。</p><a href="https://doi.org/10.3390/bs16030345">2026 年系統性回顧 ↗</a></section></article>
+        <article><section><h4>同題研究與缺口</h4><p>清華大學論文清單已列陳世偉（2024）的阿美語早期失智症偵測研究。待取得全文後，比對方言、語言生命史、文化熟悉度、重測與縱向驗證，以界定博士研究的貢獻。</p><a href="https://gitll.site.nthu.edu.tw/p/412-1137-65.php?Lang=zh-tw">清華大學歷屆論文 ↗</a></section></article>
+        <article><section><h4>社區應用 · 對應 04</h4><p>母語故事活動可先記錄參與、可接受性與互動經驗。語言變化研究、認知風險辨識及轉介流程各有評估條件，錄音與研究使用須依參與者同意及部落共議規則。</p></section></article>
+      </div>
+    </section>
     <section className="amis-folder-section">
       <header><div><small>CONNECTED FOLDERS</small><h3>研究資料總目錄</h3></div><p>由此進入平台既有內容；每個資料夾都回到同一個阿美族研究主軸。</p></header>
       <div className="amis-folder-grid">{folders.map(folder => <article key={folder.no}>
@@ -75,6 +112,6 @@ export default function AmisResearchHub({ onNavigate }: Props) {
       <div>{updates.map(update => <article key={`${update.date}-${update.title}`}><time>{update.date}</time><section><h4>{update.title}</h4><p>{update.detail}</p></section></article>)}</div>
     </section>
 
-    <aside className="amis-next-note"><b>後續資料歸檔原則</b><p>新資料先判斷屬於「理論、臨床問題、術語工具、文獻證據、外部來源」哪一類，再從此核心頁建立入口；避免相同內容散落而無法追蹤。</p></aside>
+    <aside className="amis-next-note"><b>新增知識時同步更新研究核心</b><p>每次整理新文獻、課程或研究資料時，先核對來源，再標記它對應的核心問題 01–04，以及新增、支持或修正的主張。若影響研究問題、PICOS、可行性或缺口，將相關段落與來源一起更新，並在更新紀錄留下日期與修訂理由。</p></aside>
   </section>;
 }
