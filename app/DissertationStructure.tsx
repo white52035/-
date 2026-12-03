@@ -1,3 +1,5 @@
+import AmisStudyQuestions from "./AmisStudyQuestions";
+
 const journalSections = [
   [
     "1. Introduction｜緒論",
@@ -102,7 +104,10 @@ export default function DissertationStructure() {
         <p><a href="https://doi.org/10.3390/bs16030345" target="_blank" rel="noreferrer">開啟 Espinoza 與 Martella（2026）期刊原文 ↗</a></p>
       </section>
       <section className="amis-folder-section">
-        <header><div><h3>阿美語高齡敘事研究的博士論文六章構想</h3></div></header>
+        <header><div><h3>阿美語高齡敘事研究的博士論文</h3></div></header>
+        <h4>研究問題</h4>
+        <AmisStudyQuestions />
+        <h4>六章構想</h4>
         <div className="amis-folder-grid">
           {thesisChapters.map(([title, description]) => <article key={title}><h4>{title}</h4><p>{description}</p></article>)}
         </div>

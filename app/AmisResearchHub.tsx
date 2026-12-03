@@ -1,4 +1,5 @@
 import AmisPicos from "./AmisPicos";
+import AmisStudyQuestions from "./AmisStudyQuestions";
 
 type Props = { onNavigate: (tab: string) => void };
 
@@ -26,12 +27,6 @@ const updates = [
   { date: "2026.10.01", title: "ASHA 十區深入分析", detail: "完成 Dementia Practice Portal 十個區塊的臨床判讀與阿美族研究轉譯。" },
 ];
 
-const studyQuestions = [
-  { title: "文化與語言適切性", stage: "先導研究 · 對應 03", text: "與部落協作者共同設計的圖片描述與個人經驗敘事任務，其題材熟悉度、指令理解與完成率如何？" },
-  { title: "評分一致性與重測穩定性", stage: "先導研究 · 對應 01、03", text: "資訊單位、敘事連貫性與停頓時長的評分者一致性如何？相近條件下，同一位長者的短期重測波動有多大？" },
-  { title: "語言生命史與敘事表現", stage: "探索性分析 · 對應 01、02", text: "考量年齡、教育、聽力與方言後，阿美語使用頻率、使用場域與多語生命史如何與敘事表現相關？" },
-  { title: "認知分組與縱向變化", stage: "後續研究 · 對應 01、02", text: "經獨立專業評估的認知未受損組與 MCI 組，敘事表現有何差異？同一人的追蹤變化是否超出先導研究估計的重測波動？" },
-];
 
 const qaGaps = [
   ["Q1", "語言變化的質與量", "建立阿美語正常老化、語言減少與病理退化的錯誤類型比較。"],
@@ -67,18 +62,7 @@ export default function AmisResearchHub({ onNavigate }: Props) {
         <div><small>115.12.03 研究架構檢視</small><h3 id="amis-study-questions">主研究問題與可執行子問題</h3></div>
         <p>01–04 是整體方向。先由 03 建置語料及評估，再銜接 01、02 的語言變化與認知研究。04 延伸到社區應用。</p>
       </header>
-      <div className="research-question">
-        <small>主研究問題</small>
-        <p>如何建置與初步驗證文化適切的阿美語敘事任務，以可靠地描述高齡阿美語使用者的敘事表現及其個人內變化？</p>
-      </div>
-      <div className="amis-folder-grid">
-        {studyQuestions.map(({ title, stage, text }) => (
-          <article key={title}>
-            <div className="amis-folder-tab"><small>{stage}</small></div>
-            <h4>{title}</h4><p>{text}</p>
-          </article>
-        ))}
-      </div>
+      <AmisStudyQuestions />
     </section>
 
     <AmisPicos />
