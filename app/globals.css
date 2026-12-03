@@ -6,6 +6,28 @@
   --line: #d8d3c7;
 }
 
+.reference-structure { margin: 12px 0; }
+.reference-structure summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border: 1px solid var(--ink);
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 700;
+  list-style: none;
+}
+.reference-structure summary::-webkit-details-marker { display: none; }
+.reference-structure summary::after { content: "+"; margin-left: 4px; }
+.reference-structure[open] summary::after { content: "−"; }
+.reference-structure summary:focus-visible { outline: 2px solid var(--orange); outline-offset: 3px; }
+.reference-structure dl { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(215px, 100%), 1fr)); gap: 10px; }
+.reference-structure dl > div { padding: 12px; background: var(--cream); border: 1px solid var(--line); }
+.reference-structure dt { font-weight: 700; }
+.reference-structure dd { margin: 4px 0 0; line-height: 1.65; }
+#ppa-paper-title { scroll-margin-top: 9rem; }
+
 /* Statistics learning lab */
 .statistics-view { padding:80px 4.5vw 110px; }
 .statistics-hero { display:grid; grid-template-columns:1.25fr .75fr; gap:7vw; align-items:end; padding-bottom:54px; border-bottom:1px solid var(--line); }

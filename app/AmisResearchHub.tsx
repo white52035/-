@@ -1,3 +1,5 @@
+import AmisPicos from "./AmisPicos";
+
 type Props = { onNavigate: (tab: string) => void };
 
 const folders = [
@@ -52,6 +54,7 @@ export default function AmisResearchHub({ onNavigate }: Props) {
       </aside>
     </div>
 
+    <AmisPicos />
     <section className="amis-folder-section">
       <header><div><small>CONNECTED FOLDERS</small><h3>研究資料總目錄</h3></div><p>由此進入平台既有內容；每個資料夾都回到同一個阿美族研究主軸。</p></header>
       <div className="amis-folder-grid">{folders.map(folder => <article key={folder.no}>

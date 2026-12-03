@@ -4,6 +4,7 @@ import { chapterBriefs } from "./fiveMinuteBriefs";
 import QAColumn from "./QAColumn";
 import Glossary from "./Glossary";
 import PPAArticleAnalysis from "./PPAArticleAnalysis";
+import ReferenceStructure from "./ReferenceStructure";
 import RelatedSites from "./RelatedSites";
 import RelatedVideos from "./RelatedVideos";
 import AmisResearchHub from "./AmisResearchHub";
@@ -29,6 +30,7 @@ type ReferenceItem = {
 };
 type ThesisReference = { title: string; url: string; topic: string };
 type ForeignReference = {
+  analysis: NonNullable<React.ComponentProps<typeof ReferenceStructure>["kind"]>;
   year: number;
   sourceType: "國外期刊" | "國外專書";
   citation: React.ReactNode;
@@ -391,6 +393,7 @@ const references: ReferenceItem[] = [
 const foreignReferences: ForeignReference[] = [
   {
     year: 2026,
+    analysis: "review",
     sourceType: "國外期刊",
     citation: <>Espinoza, C., &amp; Martella, D. (2026). Assessment of language impairments towards identifying markers for early diagnosis of pathological cognitive decline. <i>Behavioral Sciences, 16</i>(3), Article 345.</>,
     searchText: "Espinoza Martella systematic review pathological cognitive decline language markers 語言標記 語意流暢度 自發話語",
@@ -403,6 +406,7 @@ const foreignReferences: ForeignReference[] = [
   },
   {
     year: 2022,
+    analysis: "ppa",
     sourceType: "國外期刊",
     citation: <>Karpathiou, N., &amp; Kambanaros, M. (2022). Comparing individuals with PPA to individuals with AD: Cognitive and linguistic profiles. <i>Frontiers in Communication, 7</i>, Article 893471.</>,
     searchText: "Karpathiou Kambanaros PPA AD cognitive linguistic profiles primary progressive aphasia Alzheimer",
@@ -414,6 +418,7 @@ const foreignReferences: ForeignReference[] = [
   {
     year: 2008,
     sourceType: "國外專書",
+    analysis: "ball",
     citation: <>Ball, M. J., Perkins, M. R., Müller, N., &amp; Howard, S. (Eds.). (2008). <i>The handbook of clinical linguistics</i>. Blackwell Publishing.</>,
     searchText: "Ball Perkins Müller Howard handbook clinical linguistics pragmatics discourse sociolinguistics syntax semantics phonetics phonology multilingual cross-linguistic communication disorders",
     topic: "臨床語言學完整理論與分析框架",
@@ -426,6 +431,7 @@ const foreignReferences: ForeignReference[] = [
   {
     year: 2008,
     sourceType: "國外期刊",
+    analysis: "bier",
     citation: <>Bier, N., Van der Linden, M., Gagnon, L., Desrosiers, J., Adam, S., Louveaux, S., &amp; Saint-Mleux, J. (2008). Face-name association learning in early Alzheimer’s disease: A comparison of learning methods and their underlying mechanisms. <i>Neuropsychological Rehabilitation, 18</i>(3), 343–371.</>,
     searchText: "Bier Van der Linden face name association early Alzheimer learning spaced retrieval vanishing cues errorless implicit memory",
     topic: "早期AD的臉孔—姓名聯想學習",
@@ -438,6 +444,7 @@ const foreignReferences: ForeignReference[] = [
   },
   {
     year: 1999,
+    analysis: "poole",
     sourceType: "國外專書",
     citation: <>Poole, S. C. (1999). <i>An introduction to linguistics</i>. Palgrave. </>,
     searchText: "Poole Stuart introduction linguistics language lexis semantics phonetics phonology morphology syntax regional social variation historical writing systems",
@@ -902,6 +909,10 @@ export default function Home() {
                 <div className="reference-meta"><span>{r.sourceType}</span><small>{r.topic}</small></div>
                 <p>{r.citation} <a className="inline-doi" href={`https://doi.org/${r.doi}`} target="_blank" rel="noreferrer">https://doi.org/{r.doi}</a></p>
                 <div className="foreign-summary"><b>研究重點</b><span>{r.summary}</span></div>
+                <ReferenceStructure
+                  source={`https://doi.org/${r.doi}`}
+                  kind={r.analysis}
+                />
                 <div className="reference-links"><a href={`https://doi.org/${r.doi}`} target="_blank" rel="noreferrer"><span>DOI</span>正式來源<b>↗</b></a>{r.files.map(file => <a key={file.url} href={file.url} target="_blank" rel="noreferrer" title={file.note}><span>{file.kind ?? "PDF"}</span>{file.label}<b>↗</b>{file.note && <small>{file.note}</small>}</a>)}</div>
               </div>
             </article>)}
@@ -911,6 +922,7 @@ export default function Home() {
               <div className="reference-entry">
                 <div className="reference-meta"><span>學位論文</span><small>{r.topic}</small></div>
                 <p>{r.title}</p>
+                <ReferenceStructure source={r.url} />
                 <a href={r.url} target="_blank" rel="noreferrer"><span>NDLTD</span>{r.url.replace("https://", "")}<b>↗</b></a>
               </div>
             </article>)}
