@@ -64,12 +64,12 @@ export default function ReferenceStructure({ source, kind, thesis }: Props) {
 
   return (
     <details className="reference-structure">
-      <summary>
+      <summary style={kind === "review" ? { background: "var(--ink)", color: "var(--cream)" } : undefined}>
         <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.7" aria-hidden="true">
           <rect x="5" y="3" width="14" height="18" rx="2" />
           <path d="M8 8h8M8 12h8M8 16h5" />
         </svg>
-        IMRaD 結構分析
+        {kind === "review" ? "IMRaD 結構分析｜2026 期刊原文" : "IMRaD 結構分析"}
       </summary>
           <p>{verified ? "已核對校方摘要｜四段分析" : thesis ? "題名導讀｜摘要與全文內容待核對" : isBook ? "專書導讀｜依全書架構作 IMRaD 對照。" : kind === "review" ? "系統性回顧｜依期刊原文整理，附原文頁碼" : kind ? "期刊論文｜四段分析摘要" : "待逐篇核對｜以下為原文閱讀提示"}</p>
           <dl>
