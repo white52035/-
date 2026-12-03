@@ -105,6 +105,11 @@ export default function DissertationStructure() {
       </section>
       <section className="amis-folder-section">
         <header><div><h3>阿美語高齡敘事研究的博士論文</h3></div></header>
+        <div className="research-question">
+          <small>暫定論文題目</small>
+          <p>《阿美語高齡者文化適切敘事任務的建置與初步測量驗證：語言生命史與個人變化的觀點》</p>
+        </div>
+        <p>若研究納入足以觀察個人內變化的縱向追蹤，可保留完整副標。若先導研究只有短期重測，建議以「阿美語高齡者文化適切敘事任務的建置與初步測量驗證」為暫定題目，並在方法與結果中交代重測穩定性。</p>
         <h4>研究問題</h4>
         <AmisStudyQuestions />
         <h4>六章構想</h4>
@@ -112,7 +117,10 @@ export default function DissertationStructure() {
           {thesisChapters.map(([title, description]) => <article key={title}><h4>{title}</h4><p>{description}</p></article>)}
         </div>
       </section>
-      <aside className="amis-next-note"><b>章節之間的銜接</b><p>第二章導出研究問題，第三章逐題說明如何回答，第四章依相同順序呈現結果，第五章逐題解釋證據與限制。</p></aside>
+      <aside className="amis-next-note">
+        <b>章節編排原則</b>
+        <p><strong>第二章導出研究問題，第三章說明每一題如何回答，第四章依同一順序呈現結果，第五章再逐題解釋證據與限制。</strong> 如此可讓平台的四個核心方向，落到博士論文中可追溯的研究設計。</p>
+      </aside>
     </section>
   );
 }
