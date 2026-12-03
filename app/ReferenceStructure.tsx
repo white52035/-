@@ -1,8 +1,10 @@
 import AmisPicos from "./AmisPicos";
+import { thesisAnalyses } from "./thesisAnalyses";
 
 type Props = {
   source: string;
   kind?: keyof typeof foreignNotes;
+  thesis?: { title: string; topic: string };
 };
 
 const readingPrompts = [
@@ -48,9 +50,17 @@ const foreignNotes = {
   ],
 };
 
-export default function ReferenceStructure({ source, kind }: Props) {
+export default function ReferenceStructure({ source, kind, thesis }: Props) {
   const isBook = kind === "ball" || kind === "poole";
-  const rows = kind ? foreignNotes[kind] : readingPrompts;
+  const verified = thesis ? thesisAnalyses[new URL(source).pathname.split("/").pop() ?? ""] : undefined;
+  const rows = verified
+    ? readingPrompts.map(([heading], index) => [heading, verified.sections[index]])
+    : kind ? foreignNotes[kind] : thesis ? [
+      ["I · 題名所示焦點", `〈${thesis.title}〉，屬「${thesis.topic}」主題。`],
+      ["M · 研究方法", "待核對原摘要或全文的資料來源、研究對象與分析程序。"],
+      ["R · 研究結果", "待核對作者報告的主要發現及其證據。"],
+      ["D · 研究連結", `可從「${thesis.topic}」評估此篇與阿美族高齡語言研究的關聯，待取得原文後確認適用範圍。`],
+    ] : readingPrompts;
 
   return (
     <details className="reference-structure">
@@ -61,7 +71,7 @@ export default function ReferenceStructure({ source, kind }: Props) {
         </svg>
         IMRaD 結構分析
       </summary>
-          <p>{isBook ? "專書導讀｜依全書架構作 IMRaD 對照。" : kind === "review" ? "系統性回顧｜Week 13 課堂簡報〈早期語言標記〉補充整理" : kind ? "期刊論文｜四段分析摘要" : "待逐篇核對｜以下為原文閱讀提示"}</p>
+          <p>{verified ? "已核對校方摘要｜四段分析" : thesis ? "題名導讀｜摘要與全文內容待核對" : isBook ? "專書導讀｜依全書架構作 IMRaD 對照。" : kind === "review" ? "系統性回顧｜Week 13 課堂簡報〈早期語言標記〉補充整理" : kind ? "期刊論文｜四段分析摘要" : "待逐篇核對｜以下為原文閱讀提示"}</p>
           <dl>
             {rows.map(([heading, body]) => (
               <div key={heading}><dt>{heading}</dt><dd>{body}</dd></div>
@@ -75,6 +85,7 @@ export default function ReferenceStructure({ source, kind }: Props) {
           )}
           {kind === "ppa" && <p><a href="#ppa-paper-title">查看這篇論文的完整 IMRaD 解析 ↓</a></p>}
       <a href={source} target="_blank" rel="noreferrer">開啟原文或文獻紀錄 ↗</a>
+      {verified && <p><a href={verified.source} target="_blank" rel="noreferrer">查看校方摘要 ↗</a></p>}
     </details>
   );
 }

@@ -922,7 +922,7 @@ export default function Home() {
               <div className="reference-entry">
                 <div className="reference-meta"><span>學位論文</span><small>{r.topic}</small></div>
                 <p>{r.title}</p>
-                <ReferenceStructure source={r.url} />
+                <ReferenceStructure source={r.url} thesis={r} />
                 <a href={r.url} target="_blank" rel="noreferrer"><span>NDLTD</span>{r.url.replace("https://", "")}<b>↗</b></a>
               </div>
             </article>)}
