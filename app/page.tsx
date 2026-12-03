@@ -390,6 +390,18 @@ const references: ReferenceItem[] = [
 
 const foreignReferences: ForeignReference[] = [
   {
+    year: 2026,
+    sourceType: "國外期刊",
+    citation: <>Espinoza, C., &amp; Martella, D. (2026). Assessment of language impairments towards identifying markers for early diagnosis of pathological cognitive decline. <i>Behavioral Sciences, 16</i>(3), Article 345.</>,
+    searchText: "Espinoza Martella systematic review pathological cognitive decline language markers 語言標記 語意流暢度 自發話語",
+    topic: "重要文獻｜系統性回顧・認知衰退的早期語言標記",
+    summary: "回顧詞彙提取、語意流暢度與自發話語等候選語言標記及其評估方法。阿美族研究延伸：可據此規劃族語語意流暢度與敘事任務，再按方言及語言使用史檢驗工具的適用性。",
+    doi: "10.3390/bs16030345",
+    files: [
+      { label: "MDPI 開放全文", url: "https://www.mdpi.com/2076-328X/16/3/345", kind: "HTML" },
+    ],
+  },
+  {
     year: 2022,
     sourceType: "國外期刊",
     citation: <>Karpathiou, N., &amp; Kambanaros, M. (2022). Comparing individuals with PPA to individuals with AD: Cognitive and linguistic profiles. <i>Frontiers in Communication, 7</i>, Article 893471.</>,
@@ -860,13 +872,14 @@ export default function Home() {
             <button className={refCollection === "chapters" ? "active" : ""} onClick={() => setRefCollection("chapters")}>書籍章節原典 <b>21</b></button>
           </div>
           {refCollection === "foreign" && <div className="foreign-guide" aria-label="國外文獻導讀">
-            <div><small>READING GUIDE</small><h3>四筆文獻，四層研究用途</h3><p>從語言學基礎進入臨床語言學整合框架，再比較疾病鑑別與介入學習研究；每筆均提供 DOI、出版者頁面或原始 PDF。</p></div>
+            <div><small>READING GUIDE</small><h3>國外文獻導讀</h3><p>從語言學與臨床分析基礎，延伸到早期語言標記、疾病鑑別與介入學習。</p></div>
             <ol>
               <li><span>01</span><div><b>基礎概念線</b><p>1999｜建立語言結構、社會變異、語言變遷與書寫系統的入門框架。</p></div></li>
               <li><span>02</span><div><b>臨床整合線</b><p>2008｜串連社會語言、句法語意、語音音韻與跨語言臨床分析。</p></div></li>
               <li><span>03</span><div><b>疾病鑑別線</b><p>2022｜比較 PPA、AD 與神經典型成人的認知、語言及敘事輪廓。</p></div></li>
               <li><span>04</span><div><b>介入學習線</b><p>2008｜比較早期 AD 患者五種臉孔—姓名聯想學習方法。</p></div></li>
               <li><span>05</span><div><b>阿美族研究連結</b><p>先界定語言層次與社會變異，再發展跨語言評估、在地基線與文化記憶介入。</p></div></li>
+              <li><span>06</span><div><b>早期語言標記</b><p>2026｜以系統性回顧整理認知衰退的候選語言標記與評估方式。</p></div></li>
             </ol>
           </div>}
           <div className="reference-tools">

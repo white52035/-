@@ -136,8 +136,30 @@ export default function RelatedSites() {
   return <section className="sites-view">
     <header className="sites-hero">
       <div><div className="section-kicker">CURATED WEB RESOURCES</div><h2>相關網站</h2></div>
-      <p>收錄可查證的專業機構資源，並標示它能回答的問題、研究用途與使用限制，方便從閱讀筆記直接連回臨床實務。</p>
+      <p>收錄專業機構資源與科普文章，並標示來源類型與研究用途。</p>
     </header>
+
+    <article className="site-feature" aria-labelledby="pansci-dementia-title">
+      <div className="site-identity">
+        <div className="site-monogram" aria-hidden="true">P</div>
+        <div>
+          <small>PanSci 泛科學 · 合作科普文章</small>
+          <h3 id="pansci-dementia-title">健忘還是失智？解析早期警訊、診斷與多元治療</h3>
+          <p>李元傑撰文，劉議謙醫師受訪</p>
+        </div>
+        <span>2026-12-01</span>
+      </div>
+      <div className="site-summary">
+        <div>
+          <span>閱讀重點</span>
+          <p>文章從日常健忘切入，介紹失智症早期警訊、輕度認知障礙（MCI）、失智症的不同病因，以及臨床評估與照護選項。</p>
+          <p>阿美族研究延伸：可參考文中的生活情境，與在地協作者共同設計訪談題目，記錄長者在熟悉語言、活動及互動對象中的表現變化。</p>
+        </div>
+        <a href="https://pansci.asia/archives/382930" target="_blank" rel="noreferrer">
+          <b>閱讀原文</b><small>PanSci 泛科學</small>
+        </a>
+      </div>
+    </article>
 
     <article className="site-feature">
       <div className="site-identity">
