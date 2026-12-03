@@ -8,6 +8,7 @@ import ReferenceStructure from "./ReferenceStructure";
 import RelatedSites from "./RelatedSites";
 import RelatedVideos from "./RelatedVideos";
 import AmisResearchHub from "./AmisResearchHub";
+import DissertationStructure from "./DissertationStructure";
 import StatisticsGuide from "./StatisticsGuide";
 
 type Chapter = {
@@ -565,6 +566,7 @@ export default function Home() {
             ["chapters", "章節閱讀"],
             ["research", "研究地圖"],
             ["amis", "阿美族研究核心"],
+            ["dissertation", "博士論文章節"],
             ["ai", "人工智慧"],
             ["statistics", "統計分析"],
             ["references", "文獻參考"],
@@ -985,6 +987,7 @@ export default function Home() {
       {tab === "sites" && <RelatedSites />}
       {tab === "videos" && <RelatedVideos />}
       {tab === "amis" && <AmisResearchHub onNavigate={setTab} />}
+      {tab === "dissertation" && <DissertationStructure />}
       {tab === "statistics" && <StatisticsGuide />}
       <footer>
         <div>
