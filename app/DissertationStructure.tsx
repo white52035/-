@@ -57,10 +57,6 @@ const backMatter = [
 
 const thesisChapters = [
   [
-    "第一章　緒論",
-    "研究背景、研究問題、目的、範圍與發展在地敘事任務的必要性。"
-  ],
-  [
     "第二章　文獻探討",
     "整理阿美語使用與世代變異、文化適切評估、多語高齡者候選語言指標及既有阿美語認知研究，導出研究缺口。"
   ],
@@ -110,9 +106,42 @@ export default function DissertationStructure() {
           <p>《阿美語高齡者文化適切敘事任務的建置與初步測量驗證：語言生命史與個人變化的觀點》</p>
         </div>
         <p>若研究納入足以觀察個人內變化的縱向追蹤，可保留完整副標。若先導研究只有短期重測，建議以「阿美語高齡者文化適切敘事任務的建置與初步測量驗證」為暫定題目，並在方法與結果中交代重測穩定性。</p>
-        <h4>研究問題</h4>
-        <AmisStudyQuestions />
         <h4>六章構想</h4>
+        <article aria-labelledby="introduction-outline">
+          <h4 id="introduction-outline">第一章　緒論</h4>
+          <details className="reference-structure" open>
+            <summary>1.1 研究背景</summary>
+          <ol>
+            <li><strong>全球數據</strong>　待補全球失智人口及估計年份，並區分病例人數、盛行率與人口推估。</li>
+            <li><strong>亞洲數據</strong>　待補亞洲區域估計，核對地理範圍、年齡及診斷標準。</li>
+            <li><strong>臺灣數據</strong>　衛福部 109–112 年調查估計，臺灣 65 歲以上社區長者失智症盛行率為 7.99%。 <a href="https://www.mohw.gov.tw/cp-6653-78102-1.html">衛福部調查 ↗</a></li>
+            <li><strong>臺灣原住民族數據</strong>　待補高齡人口結構及有明確族群範圍的失智症研究。</li>
+            <li><strong>阿美族數據</strong>　待補高齡人口、族語使用與失智症相關資料，分別標明來源與涵蓋範圍。</li>
+          </ol>
+          <p>後續補入數據時，逐筆記錄年度、對象、分母、估計方式及原始來源。</p>
+          </details>
+          <details className="reference-structure">
+            <summary>1.2 研究動機</summary>
+          <p>長者的敘事表現會隨方言、語言經驗、聽力及題材熟悉度改變。研究以在地敘事任務為起點，建立可記錄這些條件的施測與解讀方式。</p>
+          </details>
+          <details className="reference-structure">
+            <summary>1.3 研究目的</summary>
+          <p>與部落協作者共同建置阿美語敘事任務，初步檢驗文化適切性、評分一致性及重測穩定性，並探索語言生命史與敘事表現的關聯。</p>
+          </details>
+          <details className="reference-structure">
+            <summary>1.4 研究問題</summary>
+            <AmisStudyQuestions />
+          </details>
+          <details className="reference-structure">
+            <summary>1.5 研究流程與架構</summary>
+        <ol>
+          <li>整理文獻並界定研究缺口。</li>
+          <li>與部落協作者共同設計題材、指令及評分規則。</li>
+          <li>完成先導施測、轉寫、獨立評分及短期重測。</li>
+          <li>依研究問題呈現結果，據此規劃後續臨床分組與縱向追蹤。</li>
+        </ol>
+          </details>
+        </article>
         <div className="amis-folder-grid">
           {thesisChapters.map(([title, description]) => <article key={title}><h4>{title}</h4><p>{description}</p></article>)}
         </div>
