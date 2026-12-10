@@ -79,6 +79,13 @@ export default function ReferenceStructure({ source, kind, thesis }: Props) {
           </dl>
           {kind === "review" && (
             <>
+              <section aria-label="第13週課堂補充">
+                <h4>第 13 週課堂補充｜早期語言標記</h4>
+                <dl>
+                  <div><dt>回顧方法（第 3–12 頁）</dt><dd>用 PRISMA 流程圖追蹤檢索、篩選與納入，再用 PICOS 對照各研究的對象、評估、比較基準、結果指標與設計。</dd></div>
+                  <div><dt>指標與工具（第 15–16 頁）</dt><dd>從句法、停頓與語速、詞彙多樣性、語篇連貫性整理候選指標。先建立阿美語人工標註基準，再比較聲學與文字處理工具的適用性。</dd></div>
+                </dl>
+              </section>
               <AmisPicos />
               <p>延伸閱讀：簡報第 14 頁比較圖片描述、語句複誦、語意流暢度與數位語音蒐集，第 16 頁介紹聲學與語言特徵擷取工具，第 17 頁整理 AD、svPPA、nfvPPA 與 LATE-NC 的語言表現線索。第 14–17 頁也包含延伸案例及工具，引用個別結果時請追溯原始研究。</p>
             </>

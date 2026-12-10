@@ -130,6 +130,23 @@ export default function QAColumn() {
       </div>
     </article>
 
+    <article className="qa-card">
+      <div className="qa-number">W14</div>
+      <div className="qa-body">
+        <h3>腦健康與失智症風險因子</h3>
+        <p>第 14 週課堂補充，承接 Q4 的在地轉介與 Q5 的社區健康促進。</p>
+        <details className="reference-structure">
+          <summary>展開課堂重點與研究應用</summary>
+          <dl>
+            <div><dt>可調整風險（簡報第 2–3 頁）</dt><dd>簡報整理教育、感官、血管代謝、生活習慣及社會環境等風險，特別標出聽力與視力。約 45% 指特定假設下估計可能預防或延後的群體病例比例，不能換算為個人風險下降幅度。</dd></div>
+            <div><dt>從社區到醫療（第 4–5 頁）</dt><dd>簡報以社區、基層照護、記憶／腦健康門診呈現分層協作，並強調實施後應持續評估及修正。</dd></div>
+            <div><dt>多領域研究（第 6–8 頁）</dt><dd>World-Wide FINGERS 展示各地介入研究。閱讀各試驗時，分別核對受試者、比較條件與認知結果。第 8 頁的共通風險圖可用於理解整體健康背景。</dd></div>
+            <div><dt>阿美語高齡研究應用</dt><dd>先導研究宜分開記錄聽力、視力與輔具使用、施測條件，以及日常社會參與。這些背景可協助解讀任務差異，轉介流程則需與在地照護團隊確認。</dd></div>
+          </dl>
+          <a href="https://pubmed.ncbi.nlm.nih.gov/39096926/" target="_blank" rel="noreferrer">查閱 2024 年 Lancet 委員會原始報告 ↗</a>
+        </details>
+      </div>
+    </article>
     <div className="qa-safety"><b>重要提醒</b><p>突然出現口齒不清、單側無力、理解或說話困難、意識改變，應立即依疑似中風或急症處理。慢性疑慮則請由合格醫療專業人員進行完整評估。</p></div>
   </section>;
 }
