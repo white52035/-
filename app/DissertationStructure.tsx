@@ -112,7 +112,20 @@ export default function DissertationStructure() {
           <details className="reference-structure" open>
             <summary>1.1 研究背景</summary>
           <ol>
-            <li><strong>全球數據</strong>　待補全球失智人口及估計年份，並區分病例人數、盛行率與人口推估。</li>
+            <li>
+              <strong>全球數據</strong>
+              <dl>
+                <dt>失智人口估計</dt>
+                <dd>WHO 於 2026 年更新的資料頁指出，2021 年全球約有 5,700 萬名失智者，逾六成居於中低收入國家。<a href="https://www.who.int/news-room/fact-sheets/detail/dementia">WHO 失智症資料頁 ↗</a></dd>
+                <dt>盛行率的分母</dt>
+                <dd>比較盛行率時須使用相符的年齡範圍、統計年份與人口分母。各地比較另記錄是否採年齡標準化。</dd>
+                <dt>未來人口推估</dt>
+                <dd>WHO 2021 年全球報告推估，2030 年約 7,800 萬人，2050 年約 1 億 3,900 萬人。<a href="https://cdn.who.int/media/docs/default-source/mental-health/dementia/who_dementia-infographic_2021-09-23_dv.pdf">WHO 人口推估原圖 ↗</a></dd>
+                <dt>風險降低與各地介入研究</dt>
+                <dd>WHO 2026 年第二版指南納入因地制宜的多領域介入建議。World-Wide FINGERS 可按地區查閱芬蘭 FINGER、美國 U.S. POINTER、拉丁美洲 LatAm-FINGERS 等研究，比對收案條件、介入內容、追蹤時間與結果指標。對阿美族研究而言，可借鏡如何調整任務及追蹤條件，並先檢查文化適切性與測量品質。<a href="https://www.who.int/publications/i/item/9789240123557">WHO 2026 指南 ↗</a>　<a href="https://www.alz.org/wwfingers/projects">WW-FINGERS 各地研究 ↗</a></dd>
+              </dl>
+              <p><small>資料核對日期 2026-12-10。來源更新時，記錄新舊版本、估計年份及口徑差異。</small></p>
+            </li>
             <li><strong>亞洲數據</strong>　待補亞洲區域估計，核對地理範圍、年齡及診斷標準。</li>
             <li><strong>臺灣數據</strong>　衛福部 109–112 年調查估計，臺灣 65 歲以上社區長者失智症盛行率為 7.99%。 <a href="https://www.mohw.gov.tw/cp-6653-78102-1.html">衛福部調查 ↗</a></li>
             <li><strong>臺灣原住民族數據</strong>　待補高齡人口結構及有明確族群範圍的失智症研究。</li>
